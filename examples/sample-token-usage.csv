@@ -1,0 +1,13 @@
+date,cost_center,business_unit,model,billing_mode,prompt_tokens,completion_tokens
+2026-12-01,cc-4100-ai-platform,platform-engineering,gpt-4o,PAYG,420000,110000
+2026-12-02,cc-4100-ai-platform,platform-engineering,gpt-4o,PAYG,450000,120000
+2026-12-03,cc-4100-ai-platform,platform-engineering,gpt-4o,PAYG,410000,105000
+2026-12-04,cc-4100-ai-platform,platform-engineering,gpt-4o,PAYG,1450000,380000
+2026-12-01,cc-4200-customer-ops,customer-operations,gpt-4o-mini,PAYG,1800000,620000
+2026-12-02,cc-4200-customer-ops,customer-operations,gpt-4o-mini,PAYG,1950000,640000
+2026-12-03,cc-4200-customer-ops,customer-operations,gpt-4o-mini,PAYG,2100000,700000
+2026-12-04,cc-4200-customer-ops,customer-operations,gpt-4o-mini,PAYG,2050000,680000
+2026-12-01,cc-4300-risk-analytics,enterprise-risk,gpt-4o,PAYG,950000,260000
+2026-12-02,cc-4300-risk-analytics,enterprise-risk,gpt-4o,PAYG,980000,290000
+2026-12-03,cc-4300-risk-analytics,enterprise-risk,gpt-4o,PAYG,1020000,310000
+2026-12-04,cc-4300-risk-analytics,enterprise-risk,gpt-4o,PAYG,1100000,330000

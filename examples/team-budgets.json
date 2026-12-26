@@ -1,0 +1,22 @@
+{
+  "currency": "USD",
+  "period": "monthly-sprint-sample",
+  "warning_threshold_pct": 80,
+  "hard_cap_pct": 100,
+  "anomaly_multiplier": 2,
+  "pricing_per_1m_tokens_usd": {
+    "gpt-4o": {
+      "prompt": 2.5,
+      "completion": 10
+    },
+    "gpt-4o-mini": {
+      "prompt": 0.15,
+      "completion": 0.6
+    }
+  },
+  "budgets_usd": {
+    "cc-4100-ai-platform": 15,
+    "cc-4200-customer-ops": 10,
+    "cc-4300-risk-analytics": 20
+  }
+}

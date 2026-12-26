@@ -1,0 +1,32 @@
+name: Enterprise AI Landing Zone CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    name: Policy, IaC, FinOps & Governance Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate Azure Policies, APIM XML, Terraform HCL & Governance Mapping
+        run: python3 scripts/validate_repo.py
+
+      - name: Run FinOps Chargeback & Anomaly Unit Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke Test FinOps Chargeback CLI on Sample Telemetry
+        run: python3 scripts/ai_finops_chargeback.py --input examples/sample-token-usage.csv --budgets examples/team-budgets.json

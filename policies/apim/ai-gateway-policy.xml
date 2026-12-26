@@ -1,0 +1,83 @@
+<!--
+  Azure APIM AI Gateway Policy (Clean-Room Enterprise Reference)
+  Controls:
+    - Zero Trust Managed Identity auth to Azure OpenAI (no API keys)
+    - Mandatory X-Cost-Center and X-Business-Unit headers for FinOps chargeback
+    - Prompt payload size cap to prevent runaway token spend
+    - Per-subscription token-per-minute (TPM) rate limiting
+    - Token consumption telemetry emission for Application Insights & Log Analytics
+    - Automatic retry/failover to secondary regional backend on 429/5xx
+  ISO/IEC 42001 Mapping: A.6.2.6 (AI system operation and monitoring), A.6.2.8 (AI system event logging), A.9.2 (Processes for responsible use of AI systems), A.9.3 (Objectives for responsible use of AI system)
+-->
+<policies>
+  <inbound>
+    <base />
+
+    <!-- 1. Enforce mandatory FinOps chargeback headers -->
+    <choose>
+      <when condition="@(!context.Request.Headers.ContainsKey(&quot;X-Cost-Center&quot;) || !context.Request.Headers.ContainsKey(&quot;X-Business-Unit&quot;))">
+        <return-response>
+          <set-status code="400" reason="Bad Request" />
+          <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+          </set-header>
+          <set-body>{"error":"Missing required FinOps headers: X-Cost-Center and X-Business-Unit"}</set-body>
+        </return-response>
+      </when>
+    </choose>
+
+    <!-- 2. Enforce maximum request payload size (128 KB) to guard against token spikes -->
+    <validate-content unspecified-content-type-action="ignore" max-size="131072" size-exceeded-action="prevent" />
+
+    <!-- 3. Enforce per-subscription token rate limit (30,000 TPM) -->
+    <azure-openai-token-limit
+      counter-key="@(context.Subscription.Id + &quot;-&quot; + context.Request.Headers.GetValueOrDefault(&quot;X-Cost-Center&quot;, &quot;unassigned&quot;))"
+      tokens-per-minute="30000"
+      estimate-prompt-tokens="true"
+      tokens-consumed-header-name="X-Tokens-Consumed"
+      remaining-tokens-header-name="X-Tokens-Remaining" />
+
+    <!-- 4. Emit token telemetry dimensions for FinOps chargeback and ISO/IEC 42001 audit -->
+    <azure-openai-emit-token-metric namespace="EnterpriseAIGateway">
+      <dimension name="SubscriptionId" value="@(context.Subscription.Id)" />
+      <dimension name="CostCenter" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Cost-Center&quot;, &quot;unassigned&quot;))" />
+      <dimension name="BusinessUnit" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Business-Unit&quot;, &quot;unassigned&quot;))" />
+      <dimension name="ClientIP" value="@(context.Request.IpAddress)" />
+    </azure-openai-emit-token-metric>
+
+    <!-- 5. Authenticate to Azure OpenAI using APIM System-Assigned Managed Identity -->
+    <authentication-managed-identity resource="https://cognitiveservices.azure.com" output-token-variable-name="msi-access-token" ignore-error="false" />
+    <set-header name="Authorization" exists-action="override">
+      <value>@("Bearer " + (string)context.Variables["msi-access-token"])</value>
+    </set-header>
+
+    <!-- 6. Route to primary private Azure OpenAI backend -->
+    <set-backend-service backend-id="aoai-primary-backend" />
+  </inbound>
+
+  <backend>
+    <!-- 7. Retry with failover to secondary regional backend on 429 or 5xx -->
+    <retry condition="@(context.Response != null &amp;&amp; (context.Response.StatusCode == 429 || context.Response.StatusCode >= 500))" count="2" interval="1" first-fast-retry="true">
+      <choose>
+        <when condition="@(context.Response != null &amp;&amp; (context.Response.StatusCode == 429 || context.Response.StatusCode >= 500))">
+          <set-backend-service backend-id="aoai-secondary-backend" />
+        </when>
+      </choose>
+      <forward-request buffer-request-body="true" />
+    </retry>
+  </backend>
+
+  <outbound>
+    <base />
+    <set-header name="X-AI-Governance-Standard" exists-action="override">
+      <value>ISO-IEC-42001</value>
+    </set-header>
+  </outbound>
+
+  <on-error>
+    <base />
+    <set-header name="X-AI-Gateway-Error-Source" exists-action="override">
+      <value>@(context.LastError.Source)</value>
+    </set-header>
+  </on-error>
+</policies>

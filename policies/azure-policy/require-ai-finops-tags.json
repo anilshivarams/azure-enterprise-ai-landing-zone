@@ -1,0 +1,68 @@
+{
+  "properties": {
+    "displayName": "Require FinOps, AI Risk Tier, and ITIL Service Tags on Azure AI Resources",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Denies deployment of Cognitive Services or APIM resources missing mandatory cost-center, business-unit, data-classification, ai-risk-tier, or itil-service-id tags. Mapped to ISO/IEC 42001 Annex A.5.2 and ITIL 4 Service Configuration Management.",
+    "metadata": {
+      "category": "AI FinOps & Governance",
+      "version": "1.0.0",
+      "iso42001Control": "A.5.2",
+      "itilPractice": "Service Configuration Management"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable policy enforcement (Deny or Audit)."
+        },
+        "allowedValues": [
+          "Deny",
+          "Audit"
+        ],
+        "defaultValue": "Deny"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "in": [
+              "Microsoft.CognitiveServices/accounts",
+              "Microsoft.ApiManagement/service"
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['cost-center']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['business-unit']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['data-classification']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['ai-risk-tier']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['itil-service-id']",
+                "exists": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

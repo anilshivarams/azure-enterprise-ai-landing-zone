@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "displayName": "Enforce Managed Identity and Deny Local API Key Auth on Azure AI Accounts",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Prevents static API key sprawl on Azure OpenAI and Cognitive Services accounts by requiring disableLocalAuth = true. Mapped to ISO/IEC 42001 Annex A.6.2.5 and A.9.3.",
+    "metadata": {
+      "category": "AI Governance",
+      "version": "1.0.0",
+      "iso42001Control": "A.9.3",
+      "itilPractice": "Information Security Management"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable policy enforcement (Deny or Audit)."
+        },
+        "allowedValues": [
+          "Deny",
+          "Audit"
+        ],
+        "defaultValue": "Deny"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.CognitiveServices/accounts"
+          },
+          {
+            "field": "Microsoft.CognitiveServices/accounts/disableLocalAuth",
+            "notEquals": true
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

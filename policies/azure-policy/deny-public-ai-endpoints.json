@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "displayName": "Deny Public Network Access on Azure Cognitive Services and OpenAI Accounts",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Enforces Zero Trust private-only access for enterprise AI accounts. Mapped to ISO/IEC 42001 Annex A.6.2.5 and ITIL 4 Information Security Management.",
+    "metadata": {
+      "category": "AI Governance",
+      "version": "1.0.0",
+      "iso42001Control": "A.6.2.5",
+      "itilPractice": "Information Security Management"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable policy enforcement (Deny or Audit)."
+        },
+        "allowedValues": [
+          "Deny",
+          "Audit"
+        ],
+        "defaultValue": "Deny"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.CognitiveServices/accounts"
+          },
+          {
+            "field": "Microsoft.CognitiveServices/accounts/publicNetworkAccess",
+            "notEquals": "Disabled"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

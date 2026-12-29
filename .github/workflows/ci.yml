@@ -30,3 +30,8 @@ jobs:
 
       - name: Smoke Test FinOps Chargeback CLI on Sample Telemetry
         run: python3 scripts/ai_finops_chargeback.py --input examples/sample-token-usage.csv --budgets examples/team-budgets.json
+      - name: Check Agent Action Policy Regression Scenarios
+        run: >
+          python3 scripts/agent_action_gate.py
+          --policy policies/agent-actions/action-policy.json
+          --suite examples/agent-action-scenarios.json

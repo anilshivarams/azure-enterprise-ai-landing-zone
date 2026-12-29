@@ -16,3 +16,4 @@
 | **Unattributed shadow AI spend** | Finance cannot charge back AI spend to business units | APIM mandatory `X-Cost-Center` and `X-Business-Unit` headers + `require-ai-finops-tags.json` + Python FinOps engine |
 | **Regional quota exhaustion (429)** | Production AI feature goes down during peak load | APIM circuit breaker + automated failover to secondary regional Azure OpenAI backend |
 | **Unreviewed AI-generated IaC PRs** | AI coding assistant introduces insecure defaults or missing tags | `.github/copilot-instructions.md` + GitHub Actions CI (`validate_repo.py`) |
+| **Unsafe multi-step agent actions** | Untrusted content influences an agent to misuse legitimate tool permissions or transfer accumulated sensitive data | [Agent action gate](adr-001-agent-action-gate.md): default-deny tool grants, session context tracking, selective monitoring, and bound approvals |

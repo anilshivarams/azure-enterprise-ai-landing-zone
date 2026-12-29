@@ -9,6 +9,7 @@ Instead of a toy chatbot wrapper, this repository provides the real platform con
 - **ISO/IEC 42001 & ITIL 4 Control Mapping:** Direct traceability from every IaC module and gateway control to **ISO/IEC 42001:2023** Annex A controls and **ITIL 4** Change Enablement and Incident Management gates.
 - **GitHub Copilot Enterprise Guardrails:** Repository-level `.github/copilot-instructions.md` paired with automated GitHub Actions CI validation so AI-assisted engineering ships faster without compromising security or governance.
 - **Token-Level AI FinOps Engine (Python):** Executable chargeback, PTU vs PAYG unit-economics analysis, budget threshold alerts (80% warning / 100% hard-cap), and daily spend anomaly detection.
+- **Agent Action Gate (Python):** Pre-execution tool policy that tracks data classification and untrusted context across an agent session, combines deterministic denials with selective monitoring, and binds human approvals to specific actions. See [ADR 001](docs/adr-001-agent-action-gate.md).
 
 ## Architecture
 
@@ -33,6 +34,8 @@ flowchart LR
 | `policies/azure-policy/` | Custom Azure Policy JSON definitions (`deny-public-ai-endpoints.json`, `enforce-managed-identity-ai.json`, `require-ai-finops-tags.json`) |
 | `scripts/ai_finops_chargeback.py` | CLI tool for token-level chargeback, budget cap checks, PTU vs PAYG break-even, and anomaly detection |
 | `scripts/validate_repo.py` | Automated validator checking JSON policies, APIM XML structure, Terraform guardrails, and ISO/IEC 42001 traceability |
+| `scripts/agent_action_gate.py` | Pre-execution evaluation of agent tool actions with session context and bound approvals |
+| `policies/agent-actions/action-policy.json` | Default-deny agent grants, resource labels, and destination limits |
 | `examples/` | Synthetic token telemetry CSV and team budget JSON for deterministic local and CI testing |
 | `tests/test_finops.py` | Unit test suite for chargeback math, budget alerts, and anomaly detection |
 | `docs/architecture.md` | Network isolation, Zero Trust identity, multi-region failover, and threat model |
@@ -56,6 +59,13 @@ python3 -m unittest discover -s tests -v
 python3 scripts/ai_finops_chargeback.py \
   --input examples/sample-token-usage.csv \
   --budgets examples/team-budgets.json
+```
+
+```bash
+# 4. Run agent action policy regression scenarios
+python3 scripts/agent_action_gate.py \
+  --policy policies/agent-actions/action-policy.json \
+  --suite examples/agent-action-scenarios.json
 ```
 
 ## Governance Alignment Summary

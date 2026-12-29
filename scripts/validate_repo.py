@@ -125,12 +125,35 @@ def check_governance_docs(errors: list[str]) -> None:
             errors.append("iso-42001-itil-mapping.md must reference ITIL 4")
 
 
+def check_agent_actions(errors: list[str]) -> None:
+    sys.path.insert(0, str(ROOT))
+    try:
+        from scripts.agent_action_gate import evaluate_suite, load_json
+
+        policy = load_json(ROOT / "policies" / "agent-actions" / "action-policy.json")
+        suite = load_json(ROOT / "examples" / "agent-action-scenarios.json")
+        _, passed = evaluate_suite(policy, suite)
+        if not passed:
+            errors.append("Agent action scenarios do not match expected policy decisions")
+        mapping = ROOT / "docs" / "iso-42001-itil-mapping.md"
+        required_doc = ROOT / "docs" / "adr-001-agent-action-gate.md"
+        if not required_doc.exists():
+            errors.append("Missing docs/adr-001-agent-action-gate.md")
+        if mapping.exists() and "scripts/agent_action_gate.py" not in mapping.read_text(encoding="utf-8"):
+            errors.append("Agent action gate is missing from ISO/IEC 42001 control mapping")
+    except ValueError as exc:
+        errors.append(f"Invalid agent action policy or scenarios: {exc}")
+    finally:
+        sys.path.remove(str(ROOT))
+
+
 def main() -> int:
     errors: list[str] = []
     policy_count = check_azure_policies(errors)
     check_apim_xml(errors)
     tf_count = check_terraform_guardrails(errors)
     check_governance_docs(errors)
+    check_agent_actions(errors)
 
     if errors:
         print("VALIDATION FAILED:")

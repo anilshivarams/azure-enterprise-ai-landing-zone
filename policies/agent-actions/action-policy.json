@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "max_approval_ttl_seconds": 300,
+  "resources": {
+    "public-docs": {
+      "classification": "public",
+      "integrity": "trusted"
+    },
+    "external-documents": {
+      "classification": "public",
+      "integrity": "untrusted"
+    },
+    "internal-runbooks": {
+      "classification": "internal",
+      "integrity": "trusted"
+    },
+    "customer-records": {
+      "classification": "confidential",
+      "integrity": "trusted"
+    },
+    "regulated-records": {
+      "classification": "restricted",
+      "integrity": "trusted"
+    }
+  },
+  "destinations": {
+    "internal-workflow": {
+      "boundary": "internal",
+      "max_classification": "confidential"
+    },
+    "public-status": {
+      "boundary": "external",
+      "max_classification": "public"
+    },
+    "partner-service": {
+      "boundary": "external",
+      "max_classification": "confidential"
+    },
+    "misconfigured-external-service": {
+      "boundary": "external",
+      "max_classification": "restricted"
+    }
+  },
+  "tools": {
+    "read": {
+      "effect": "read",
+      "monitor": "never"
+    },
+    "write": {
+      "effect": "write",
+      "monitor": "untrusted"
+    },
+    "delete": {
+      "effect": "delete",
+      "monitor": "always"
+    },
+    "send": {
+      "effect": "send",
+      "monitor": "untrusted"
+    }
+  },
+  "agents": {
+    "support-agent": {
+      "clearance": "confidential",
+      "max_actions": 25,
+      "approvers": [
+        "platform-reviewer",
+        "security-reviewer"
+      ],
+      "grants": {
+        "read": [
+          "public-docs",
+          "external-documents",
+          "internal-runbooks",
+          "customer-records",
+          "regulated-records"
+        ],
+        "write": [
+          "public-docs",
+          "internal-runbooks",
+          "customer-records"
+        ],
+        "delete": [
+          "internal-runbooks"
+        ],
+        "send": [
+          "internal-workflow",
+          "public-status",
+          "partner-service"
+        ]
+      }
+    },
+    "compliance-agent": {
+      "clearance": "restricted",
+      "max_actions": 25,
+      "approvers": [
+        "security-reviewer"
+      ],
+      "grants": {
+        "read": [
+          "regulated-records"
+        ],
+        "write": [
+          "regulated-records"
+        ],
+        "send": [
+          "misconfigured-external-service"
+        ]
+      }
+    }
+  }
+}

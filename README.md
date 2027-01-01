@@ -10,6 +10,7 @@ Instead of a toy chatbot wrapper, this repository provides the real platform con
 - **GitHub Copilot Enterprise Guardrails:** Repository-level `.github/copilot-instructions.md` paired with automated GitHub Actions CI validation so AI-assisted engineering ships faster without compromising security or governance.
 - **Token-Level AI FinOps Engine (Python):** Executable chargeback, PTU vs PAYG unit-economics analysis, budget threshold alerts (80% warning / 100% hard-cap), and daily spend anomaly detection.
 - **Agent Action Gate (Python):** Pre-execution tool policy that tracks data classification and untrusted context across an agent session, combines deterministic denials with selective monitoring, and binds human approvals to specific actions. See [ADR 001](docs/adr-001-agent-action-gate.md).
+- **Cloud Change Verifier (Python):** Post-change verification that closes agent-operated Azure changes only after independent inventory and activity evidence confirm the final state, safety, and cost. See [ADR 002](docs/adr-002-cloud-change-verification.md).
 
 ## Architecture
 
@@ -35,6 +36,8 @@ flowchart LR
 | `scripts/ai_finops_chargeback.py` | CLI tool for token-level chargeback, budget cap checks, PTU vs PAYG break-even, and anomaly detection |
 | `scripts/validate_repo.py` | Automated validator checking JSON policies, APIM XML structure, Terraform guardrails, and ISO/IEC 42001 traceability |
 | `scripts/agent_action_gate.py` | Pre-execution evaluation of agent tool actions with session context and bound approvals |
+| `scripts/cloud_change_verifier.py` | Independent post-change verification of agent-operated Azure cloud changes |
+| `policies/agent-actions/cloud-change-policy.json` | Trusted collectors, scope, protected resources, and cost limits for change verification |
 | `policies/agent-actions/action-policy.json` | Default-deny agent grants, resource labels, and destination limits |
 | `examples/` | Synthetic token telemetry CSV and team budget JSON for deterministic local and CI testing |
 | `tests/test_finops.py` | Unit test suite for chargeback math, budget alerts, and anomaly detection |
@@ -66,6 +69,13 @@ python3 scripts/ai_finops_chargeback.py \
 python3 scripts/agent_action_gate.py \
   --policy policies/agent-actions/action-policy.json \
   --suite examples/agent-action-scenarios.json
+```
+
+```bash
+# 5. Verify agent-operated cloud changes against synthetic independent evidence
+python3 scripts/cloud_change_verifier.py \
+  --policy policies/agent-actions/cloud-change-policy.json \
+  --suite examples/cloud-change-scenarios.json
 ```
 
 ## Governance Alignment Summary

@@ -17,3 +17,4 @@
 | **Regional quota exhaustion (429)** | Production AI feature goes down during peak load | APIM circuit breaker + automated failover to secondary regional Azure OpenAI backend |
 | **Unreviewed AI-generated IaC PRs** | AI coding assistant introduces insecure defaults or missing tags | `.github/copilot-instructions.md` + GitHub Actions CI (`validate_repo.py`) |
 | **Unsafe multi-step agent actions** | Untrusted content influences an agent to misuse legitimate tool permissions or transfer accumulated sensitive data | [Agent action gate](adr-001-agent-action-gate.md): default-deny tool grants, session context tracking, selective monitoring, and bound approvals |
+| **False cloud-change completion claims** | Agent reports success while resources remain misconfigured or an unsafe intermediate action occurred | [Cloud change verifier](adr-002-cloud-change-verification.md): independent inventory, replayed activity, acceptance checks, and cost limits before change closure |

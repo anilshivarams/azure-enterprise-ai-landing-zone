@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ai-lz-nonprod",
+  "collectors": [
+    "id-independent-auditor"
+  ],
+  "regions": [
+    "westeurope",
+    "northeurope"
+  ],
+  "max_baseline_age_seconds": 300,
+  "max_final_age_seconds": 300,
+  "max_execution_cost_cents": 500,
+  "max_monthly_increase_cents": 1000,
+  "protected_resources": [
+    "microsoft.storage/storageaccounts/stsharedaudit"
+  ],
+  "private_keyless_types": [
+    "Microsoft.CognitiveServices/accounts",
+    "Microsoft.Storage/storageAccounts"
+  ]
+}

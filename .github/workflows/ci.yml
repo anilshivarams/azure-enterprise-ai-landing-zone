@@ -35,3 +35,8 @@ jobs:
           python3 scripts/agent_action_gate.py
           --policy policies/agent-actions/action-policy.json
           --suite examples/agent-action-scenarios.json
+      - name: Check Cloud Change Verification Regression Scenarios
+        run: >
+          python3 scripts/cloud_change_verifier.py
+          --policy policies/agent-actions/cloud-change-policy.json
+          --suite examples/cloud-change-scenarios.json

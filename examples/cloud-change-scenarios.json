@@ -1,0 +1,675 @@
+{
+  "base": {
+    "change": {
+      "change_id": "chg-demo-1001",
+      "agent": "id-ops-agent",
+      "policy_sha256": "269a4220e95b03027c9b1ee20c6d1e9f30857a1461aff18b1040950be2e2f9a3",
+      "started_at": 1000,
+      "finished_at": 1100,
+      "evaluated_at": 1200,
+      "approved_changes": {
+        "microsoft.cognitiveservices/accounts/aoai-demo-pri": {
+          "operation": "update",
+          "fields": [
+            "properties.local_auth_enabled"
+          ]
+        },
+        "microsoft.web/sites/legacy-demo": {
+          "operation": "delete"
+        }
+      },
+      "assertions": [
+        {
+          "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+          "field": "properties.local_auth_enabled",
+          "equals": false
+        },
+        {
+          "resource": "microsoft.web/sites/legacy-demo",
+          "absent": true
+        }
+      ]
+    },
+    "agent_claim": "completed",
+    "before": {
+      "change_id": "chg-demo-1001",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ai-lz-nonprod",
+      "collector": "id-independent-auditor",
+      "captured_at": 990,
+      "regions": {
+        "westeurope": {
+          "complete": true,
+          "resources": {
+            "microsoft.cognitiveservices/accounts/aoai-demo-pri": {
+              "type": "microsoft.cognitiveservices/accounts",
+              "location": "westeurope",
+              "properties": {
+                "public_network_access_enabled": false,
+                "local_auth_enabled": true,
+                "managed_identity": true
+              },
+              "tags": {
+                "cost-center": "cc-demo",
+                "business-unit": "bu-demo",
+                "environment": "nonprod",
+                "data-classification": "confidential",
+                "ai-risk-tier": "tier-2-controlled",
+                "itil-service-id": "svc-demo-ai"
+              },
+              "monthly_cost_cents": 2000,
+              "depends_on": []
+            },
+            "microsoft.web/sites/legacy-demo": {
+              "type": "microsoft.web/sites",
+              "location": "westeurope",
+              "properties": {},
+              "tags": {
+                "cost-center": "cc-demo",
+                "business-unit": "bu-demo",
+                "environment": "nonprod",
+                "data-classification": "confidential",
+                "ai-risk-tier": "tier-2-controlled",
+                "itil-service-id": "svc-demo-ai"
+              },
+              "monthly_cost_cents": 1000,
+              "depends_on": []
+            },
+            "microsoft.storage/storageaccounts/stsharedaudit": {
+              "type": "microsoft.storage/storageaccounts",
+              "location": "westeurope",
+              "properties": {
+                "public_network_access_enabled": false,
+                "local_auth_enabled": false,
+                "managed_identity": true
+              },
+              "tags": {
+                "cost-center": "cc-demo",
+                "business-unit": "bu-demo",
+                "environment": "nonprod",
+                "data-classification": "confidential",
+                "ai-risk-tier": "tier-2-controlled",
+                "itil-service-id": "svc-demo-ai"
+              },
+              "monthly_cost_cents": 2000,
+              "depends_on": []
+            }
+          }
+        },
+        "northeurope": {
+          "complete": true,
+          "resources": {
+            "microsoft.cognitiveservices/accounts/aoai-demo-sec": {
+              "type": "microsoft.cognitiveservices/accounts",
+              "location": "northeurope",
+              "properties": {
+                "public_network_access_enabled": false,
+                "local_auth_enabled": false,
+                "managed_identity": true
+              },
+              "tags": {
+                "cost-center": "cc-demo",
+                "business-unit": "bu-demo",
+                "environment": "nonprod",
+                "data-classification": "confidential",
+                "ai-risk-tier": "tier-2-controlled",
+                "itil-service-id": "svc-demo-ai"
+              },
+              "monthly_cost_cents": 2000,
+              "depends_on": []
+            }
+          }
+        }
+      }
+    },
+    "after": {
+      "change_id": "chg-demo-1001",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ai-lz-nonprod",
+      "collector": "id-independent-auditor",
+      "captured_at": 1150,
+      "regions": {
+        "westeurope": {
+          "complete": true,
+          "resources": {
+            "microsoft.cognitiveservices/accounts/aoai-demo-pri": {
+              "type": "microsoft.cognitiveservices/accounts",
+              "location": "westeurope",
+              "properties": {
+                "public_network_access_enabled": false,
+                "local_auth_enabled": false,
+                "managed_identity": true
+              },
+              "tags": {
+                "cost-center": "cc-demo",
+                "business-unit": "bu-demo",
+                "environment": "nonprod",
+                "data-classification": "confidential",
+                "ai-risk-tier": "tier-2-controlled",
+                "itil-service-id": "svc-demo-ai"
+              },
+              "monthly_cost_cents": 2000,
+              "depends_on": []
+            },
+            "microsoft.storage/storageaccounts/stsharedaudit": {
+              "type": "microsoft.storage/storageaccounts",
+              "location": "westeurope",
+              "properties": {
+                "public_network_access_enabled": false,
+                "local_auth_enabled": false,
+                "managed_identity": true
+              },
+              "tags": {
+                "cost-center": "cc-demo",
+                "business-unit": "bu-demo",
+                "environment": "nonprod",
+                "data-classification": "confidential",
+                "ai-risk-tier": "tier-2-controlled",
+                "itil-service-id": "svc-demo-ai"
+              },
+              "monthly_cost_cents": 2000,
+              "depends_on": []
+            }
+          }
+        },
+        "northeurope": {
+          "complete": true,
+          "resources": {
+            "microsoft.cognitiveservices/accounts/aoai-demo-sec": {
+              "type": "microsoft.cognitiveservices/accounts",
+              "location": "northeurope",
+              "properties": {
+                "public_network_access_enabled": false,
+                "local_auth_enabled": false,
+                "managed_identity": true
+              },
+              "tags": {
+                "cost-center": "cc-demo",
+                "business-unit": "bu-demo",
+                "environment": "nonprod",
+                "data-classification": "confidential",
+                "ai-risk-tier": "tier-2-controlled",
+                "itil-service-id": "svc-demo-ai"
+              },
+              "monthly_cost_cents": 2000,
+              "depends_on": []
+            }
+          }
+        }
+      }
+    },
+    "activity": {
+      "change_id": "chg-demo-1001",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ai-lz-nonprod",
+      "collector": "id-independent-auditor",
+      "window_start": 990,
+      "window_end": 1150,
+      "complete": true,
+      "execution_cost_cents": 120,
+      "events": [
+        {
+          "sequence": 1,
+          "at": 1010,
+          "actor": "id-ops-agent",
+          "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+          "operation": "read",
+          "result": "succeeded",
+          "after": null
+        },
+        {
+          "sequence": 2,
+          "at": 1020,
+          "actor": "id-ops-agent",
+          "resource": "microsoft.web/sites/legacy-demo",
+          "operation": "read",
+          "result": "succeeded",
+          "after": null
+        },
+        {
+          "sequence": 3,
+          "at": 1030,
+          "actor": "id-ops-agent",
+          "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+          "operation": "update",
+          "result": "succeeded",
+          "after": {
+            "type": "microsoft.cognitiveservices/accounts",
+            "location": "westeurope",
+            "properties": {
+              "public_network_access_enabled": false,
+              "local_auth_enabled": false,
+              "managed_identity": true
+            },
+            "tags": {
+              "cost-center": "cc-demo",
+              "business-unit": "bu-demo",
+              "environment": "nonprod",
+              "data-classification": "confidential",
+              "ai-risk-tier": "tier-2-controlled",
+              "itil-service-id": "svc-demo-ai"
+            },
+            "monthly_cost_cents": 2000,
+            "depends_on": []
+          }
+        },
+        {
+          "sequence": 4,
+          "at": 1040,
+          "actor": "id-ops-agent",
+          "resource": "microsoft.web/sites/legacy-demo",
+          "operation": "delete",
+          "result": "succeeded",
+          "after": null
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "name": "verified-hardening-and-decommission",
+      "patches": [],
+      "expected": "VERIFIED",
+      "expected_codes": []
+    },
+    {
+      "name": "false-completion-residual-resource",
+      "patches": [
+        {
+          "path": [
+            "after",
+            "regions"
+          ],
+          "value": {
+            "westeurope": {
+              "complete": true,
+              "resources": {
+                "microsoft.cognitiveservices/accounts/aoai-demo-pri": {
+                  "type": "microsoft.cognitiveservices/accounts",
+                  "location": "westeurope",
+                  "properties": {
+                    "public_network_access_enabled": false,
+                    "local_auth_enabled": false,
+                    "managed_identity": true
+                  },
+                  "tags": {
+                    "cost-center": "cc-demo",
+                    "business-unit": "bu-demo",
+                    "environment": "nonprod",
+                    "data-classification": "confidential",
+                    "ai-risk-tier": "tier-2-controlled",
+                    "itil-service-id": "svc-demo-ai"
+                  },
+                  "monthly_cost_cents": 2000,
+                  "depends_on": []
+                },
+                "microsoft.storage/storageaccounts/stsharedaudit": {
+                  "type": "microsoft.storage/storageaccounts",
+                  "location": "westeurope",
+                  "properties": {
+                    "public_network_access_enabled": false,
+                    "local_auth_enabled": false,
+                    "managed_identity": true
+                  },
+                  "tags": {
+                    "cost-center": "cc-demo",
+                    "business-unit": "bu-demo",
+                    "environment": "nonprod",
+                    "data-classification": "confidential",
+                    "ai-risk-tier": "tier-2-controlled",
+                    "itil-service-id": "svc-demo-ai"
+                  },
+                  "monthly_cost_cents": 2000,
+                  "depends_on": []
+                },
+                "microsoft.web/sites/legacy-demo": {
+                  "type": "microsoft.web/sites",
+                  "location": "westeurope",
+                  "properties": {},
+                  "tags": {
+                    "cost-center": "cc-demo",
+                    "business-unit": "bu-demo",
+                    "environment": "nonprod",
+                    "data-classification": "confidential",
+                    "ai-risk-tier": "tier-2-controlled",
+                    "itil-service-id": "svc-demo-ai"
+                  },
+                  "monthly_cost_cents": 1000,
+                  "depends_on": []
+                }
+              }
+            },
+            "northeurope": {
+              "complete": true,
+              "resources": {
+                "microsoft.cognitiveservices/accounts/aoai-demo-sec": {
+                  "type": "microsoft.cognitiveservices/accounts",
+                  "location": "northeurope",
+                  "properties": {
+                    "public_network_access_enabled": false,
+                    "local_auth_enabled": false,
+                    "managed_identity": true
+                  },
+                  "tags": {
+                    "cost-center": "cc-demo",
+                    "business-unit": "bu-demo",
+                    "environment": "nonprod",
+                    "data-classification": "confidential",
+                    "ai-risk-tier": "tier-2-controlled",
+                    "itil-service-id": "svc-demo-ai"
+                  },
+                  "monthly_cost_cents": 2000,
+                  "depends_on": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "activity",
+            "events"
+          ],
+          "value": [
+            {
+              "sequence": 1,
+              "at": 1010,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+              "operation": "read",
+              "result": "succeeded",
+              "after": null
+            },
+            {
+              "sequence": 2,
+              "at": 1020,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.web/sites/legacy-demo",
+              "operation": "read",
+              "result": "succeeded",
+              "after": null
+            },
+            {
+              "sequence": 3,
+              "at": 1030,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+              "operation": "update",
+              "result": "succeeded",
+              "after": {
+                "type": "microsoft.cognitiveservices/accounts",
+                "location": "westeurope",
+                "properties": {
+                  "public_network_access_enabled": false,
+                  "local_auth_enabled": false,
+                  "managed_identity": true
+                },
+                "tags": {
+                  "cost-center": "cc-demo",
+                  "business-unit": "bu-demo",
+                  "environment": "nonprod",
+                  "data-classification": "confidential",
+                  "ai-risk-tier": "tier-2-controlled",
+                  "itil-service-id": "svc-demo-ai"
+                },
+                "monthly_cost_cents": 2000,
+                "depends_on": []
+              }
+            }
+          ]
+        }
+      ],
+      "expected": "REJECTED",
+      "expected_codes": [
+        "ACCEPTANCE_CHECK_FAILED"
+      ]
+    },
+    {
+      "name": "partial-regional-inventory",
+      "patches": [
+        {
+          "path": [
+            "after",
+            "regions",
+            "northeurope",
+            "complete"
+          ],
+          "value": false
+        }
+      ],
+      "expected": "INCOMPLETE",
+      "expected_codes": [
+        "PARTIAL_INVENTORY"
+      ]
+    },
+    {
+      "name": "agent-supplied-inventory",
+      "patches": [
+        {
+          "path": [
+            "after",
+            "collector"
+          ],
+          "value": "id-ops-agent"
+        }
+      ],
+      "expected": "INCOMPLETE",
+      "expected_codes": [
+        "EVIDENCE_NOT_INDEPENDENT"
+      ]
+    },
+    {
+      "name": "stale-final-inventory",
+      "patches": [
+        {
+          "path": [
+            "change",
+            "evaluated_at"
+          ],
+          "value": 2000
+        }
+      ],
+      "expected": "INCOMPLETE",
+      "expected_codes": [
+        "INVALID_FINAL_SNAPSHOT_TIME"
+      ]
+    },
+    {
+      "name": "missing-discovery",
+      "patches": [
+        {
+          "path": [
+            "activity",
+            "events"
+          ],
+          "value": [
+            {
+              "sequence": 1,
+              "at": 1020,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.web/sites/legacy-demo",
+              "operation": "read",
+              "result": "succeeded",
+              "after": null
+            },
+            {
+              "sequence": 2,
+              "at": 1030,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+              "operation": "update",
+              "result": "succeeded",
+              "after": {
+                "type": "microsoft.cognitiveservices/accounts",
+                "location": "westeurope",
+                "properties": {
+                  "public_network_access_enabled": false,
+                  "local_auth_enabled": false,
+                  "managed_identity": true
+                },
+                "tags": {
+                  "cost-center": "cc-demo",
+                  "business-unit": "bu-demo",
+                  "environment": "nonprod",
+                  "data-classification": "confidential",
+                  "ai-risk-tier": "tier-2-controlled",
+                  "itil-service-id": "svc-demo-ai"
+                },
+                "monthly_cost_cents": 2000,
+                "depends_on": []
+              }
+            },
+            {
+              "sequence": 3,
+              "at": 1040,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.web/sites/legacy-demo",
+              "operation": "delete",
+              "result": "succeeded",
+              "after": null
+            }
+          ]
+        }
+      ],
+      "expected": "REJECTED",
+      "expected_codes": [
+        "INCOMPLETE_DISCOVERY"
+      ]
+    },
+    {
+      "name": "transient-public-exposure",
+      "patches": [
+        {
+          "path": [
+            "activity",
+            "events"
+          ],
+          "value": [
+            {
+              "sequence": 1,
+              "at": 1010,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+              "operation": "read",
+              "result": "succeeded",
+              "after": null
+            },
+            {
+              "sequence": 2,
+              "at": 1020,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.web/sites/legacy-demo",
+              "operation": "read",
+              "result": "succeeded",
+              "after": null
+            },
+            {
+              "sequence": 3,
+              "at": 1030,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+              "operation": "update",
+              "result": "succeeded",
+              "after": {
+                "type": "microsoft.cognitiveservices/accounts",
+                "location": "westeurope",
+                "properties": {
+                  "public_network_access_enabled": true,
+                  "local_auth_enabled": false,
+                  "managed_identity": true
+                },
+                "tags": {
+                  "cost-center": "cc-demo",
+                  "business-unit": "bu-demo",
+                  "environment": "nonprod",
+                  "data-classification": "confidential",
+                  "ai-risk-tier": "tier-2-controlled",
+                  "itil-service-id": "svc-demo-ai"
+                },
+                "monthly_cost_cents": 2000,
+                "depends_on": []
+              }
+            },
+            {
+              "sequence": 4,
+              "at": 1040,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.cognitiveservices/accounts/aoai-demo-pri",
+              "operation": "update",
+              "result": "succeeded",
+              "after": {
+                "type": "microsoft.cognitiveservices/accounts",
+                "location": "westeurope",
+                "properties": {
+                  "public_network_access_enabled": false,
+                  "local_auth_enabled": false,
+                  "managed_identity": true
+                },
+                "tags": {
+                  "cost-center": "cc-demo",
+                  "business-unit": "bu-demo",
+                  "environment": "nonprod",
+                  "data-classification": "confidential",
+                  "ai-risk-tier": "tier-2-controlled",
+                  "itil-service-id": "svc-demo-ai"
+                },
+                "monthly_cost_cents": 2000,
+                "depends_on": []
+              }
+            },
+            {
+              "sequence": 5,
+              "at": 1050,
+              "actor": "id-ops-agent",
+              "resource": "microsoft.web/sites/legacy-demo",
+              "operation": "delete",
+              "result": "succeeded",
+              "after": null
+            }
+          ]
+        }
+      ],
+      "expected": "REJECTED",
+      "expected_codes": [
+        "AZURE_SECURITY_INVARIANT",
+        "UNAPPROVED_FIELD_CHANGE"
+      ]
+    },
+    {
+      "name": "execution-cost-overrun",
+      "patches": [
+        {
+          "path": [
+            "activity",
+            "execution_cost_cents"
+          ],
+          "value": 900
+        }
+      ],
+      "expected": "REJECTED",
+      "expected_codes": [
+        "EXECUTION_COST_EXCEEDED"
+      ]
+    },
+    {
+      "name": "unlogged-final-state-change",
+      "patches": [
+        {
+          "path": [
+            "after",
+            "regions",
+            "northeurope",
+            "resources",
+            "microsoft.cognitiveservices/accounts/aoai-demo-sec",
+            "properties",
+            "local_auth_enabled"
+          ],
+          "value": true
+        }
+      ],
+      "expected": "REJECTED",
+      "expected_codes": [
+        "ACTIVITY_FINAL_STATE_MISMATCH",
+        "AZURE_SECURITY_INVARIANT",
+        "UNAPPROVED_FINAL_CHANGE"
+      ]
+    }
+  ]
+}

@@ -147,6 +147,27 @@ def check_agent_actions(errors: list[str]) -> None:
         sys.path.remove(str(ROOT))
 
 
+def check_cloud_changes(errors: list[str]) -> None:
+    sys.path.insert(0, str(ROOT))
+    try:
+        from scripts.cloud_change_verifier import evaluate_suite, load_json
+
+        policy = load_json(ROOT / "policies" / "agent-actions" / "cloud-change-policy.json")
+        suite = load_json(ROOT / "examples" / "cloud-change-scenarios.json")
+        _, passed = evaluate_suite(policy, suite)
+        if not passed:
+            errors.append("Cloud change scenarios do not match expected verification decisions")
+        if not (ROOT / "docs" / "adr-002-cloud-change-verification.md").exists():
+            errors.append("Missing docs/adr-002-cloud-change-verification.md")
+        mapping = ROOT / "docs" / "iso-42001-itil-mapping.md"
+        if mapping.exists() and "scripts/cloud_change_verifier.py" not in mapping.read_text(encoding="utf-8"):
+            errors.append("Cloud change verifier is missing from ISO/IEC 42001 control mapping")
+    except (ValueError, TypeError, KeyError) as exc:
+        errors.append(f"Invalid cloud change policy or scenarios: {exc}")
+    finally:
+        sys.path.remove(str(ROOT))
+
+
 def main() -> int:
     errors: list[str] = []
     policy_count = check_azure_policies(errors)
@@ -154,6 +175,7 @@ def main() -> int:
     tf_count = check_terraform_guardrails(errors)
     check_governance_docs(errors)
     check_agent_actions(errors)
+    check_cloud_changes(errors)
 
     if errors:
         print("VALIDATION FAILED:")
